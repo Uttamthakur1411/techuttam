@@ -1,0 +1,3226 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+html, body {
+    cursor: auto !important;
+}
+* {
+    cursor: auto !important;
+}
+
+
+
+/* Typing Container fix */
+.advanced-typing {
+    font-size: 1.2rem;
+    font-weight: 600;
+    min-height: 45px; /* Text jump na kare isliye fixed height */
+}
+
+/* Neon Glow Effect for the typed word */
+.glow-text {
+    color: #e5ebf4; 
+    text-shadow: 0 0 10px rgba(120, 126, 136, 0.8), 0 0 20px rgba(59, 130, 246, 0.4);
+    border-right: 3px solid #3b82f6;
+    padding-right: 8px;
+    white-space: nowrap;
+    animation: blink-cursor 0.7s infinite;
+}
+
+/* Cursor Blinking Animation */
+@keyframes blink-cursor {
+    50% { border-color: transparent; }
+}
+
+/* Mobile par text size adjust karein */
+@media (max-width: 768px) {
+    .advanced-typing { font-size: 1.5rem; }
+}
+
+/* Reset */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+/* ===== HOME SECTION SIDE IMAGE ===== */
+/* Container jo desktop pe side-by-side rakhega */
+.home-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 100px 4% 100px 10%;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.home-container {
+    padding-top: 20px !important; /* Isse gap turant kam ho jayega */
+    padding-bottom: 20px !important;
+}
+/* Home section bottom gap fix */
+.home-container{
+    padding: 100px 4% 40px 10%;  /* bottom padding kam kar diya */
+}
+
+/* About section top gap fix */
+#about{
+    margin-top: -30px;  /* gap kam karega */
+    padding-top: 40px;
+}
+
+.home-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* Profile Card */
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 280px;
+    position: relative;
+
+    margin-left: auto;
+    transform: translateX(20px);
+}
+
+/* Profile Image */
+.profile-img img {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    border: 5px solid #3b82f6;
+    object-fit: cover;
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.6);
+    position: relative;
+    z-index: 2;
+
+   margin-bottom: -3px; /* photo aur upar */
+
+    animation: floatImage 3s ease-in-out infinite;
+}
+
+/* Floating Animation */
+@keyframes floatImage {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Education Box */
+.edu-details {
+    background: #1e293b;
+    padding: 30px 18px 20px;
+    border-radius: 18px;
+    text-align: center;
+    width: 100%;
+    max-width: 280px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.edu-details h4 {
+    color: #3b82f6;
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+
+.edu-details p {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    margin: 5px 0;
+}
+
+/* Social Icons */
+.social-icons-row {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.social-icons-row a {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    font-size: 17px;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 768px) {
+    .home-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 5%;
+    }
+    
+    .profile-card {
+        margin: 30px auto 0;
+        width: 100%;
+        max-width: 280px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Mobile par photo ko box se upar hatane ke liye */
+    .profile-img img {
+        width: 180px; 
+        height: 180px;
+        margin-bottom: 15px; /* Minus hata kar positive 15px kar diya, ab ye nahi chadhega */
+        position: static;    /* Position normal kar di */
+    }
+
+    /* Box ki top padding kam karein kyunki ab photo upar nahi hai */
+    .edu-details {
+        padding: 25px 15px 20px; 
+        margin-top: 0;
+    }
+}
+
+
+@media (max-width: 768px) {
+    /* 1. Container ko vertical alignment dena */
+    .home-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 5%;
+        gap: 30px; /* Text aur Card ke beech gap */
+    }
+    
+    /* 2. Profile Card ko Flex Column banana */
+    .profile-card {
+        display: flex;
+        flex-direction: column; 
+        align-items: center;    /* Sab kuch center mein lane ke liye */
+        margin: 0 auto;
+        width: 100%;
+        max-width: 300px;
+        transform: none !important; /* Koi bhi purana translation hatao */
+    }
+
+    /* 3. Photo ko normal block banana (No Overlap) */
+    .profile-img img {
+        width: 180px; 
+        height: 180px;
+        margin-bottom: 20px;   /* Photo ke neeche thodi jagah dena */
+        position: static;      /* Position ko stable karna */
+        z-index: 5;
+    }
+
+    /* 4. Box ki padding reset karna */
+    .edu-details {
+        width: 100%;
+        padding: 25px 15px;    /* Normal padding */
+        margin-top: 0 !important; /* Kisi bhi purane negative margin ko hatana */
+        position: relative;
+        z-index: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    /* 1. Container ko simplify karna */
+    .home-container {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        padding: 40px 20px !important;
+    }
+
+    .home-text {
+        width: 100%;
+        margin-bottom: 40px;
+    }
+
+    /* 2. Profile Card Wrapper */
+    .profile-card {
+        display: flex !important;
+        flex-direction: column !important; /* Items ko ek ke niche ek khada karega */
+        align-items: center !important;
+        width: 100% !important;
+        max-width: 320px !important;
+        margin: 0 auto !important;
+        position: static !important; /* Kisi bhi absolute position ko khatam karne ke liye */
+        transform: none !important;
+    }
+
+    /* 3. Photo Adjustment */
+    .profile-img {
+        position: static !important;
+        margin-bottom: 20px !important; /* Photo aur Box ke beech pakka gap */
+        order: 1; /* Forcefully pehle dikhega */
+    }
+
+    .profile-img img {
+        width: 200px !important;
+        height: 200px !important;
+        border-radius: 50% !important;
+        margin-bottom: 0 !important; /* Purana negative margin khatam */
+        position: static !important;
+    }
+
+    /* 4. Education Box Adjustment */
+    .edu-details {
+        position: static !important;
+        width: 100% !important;
+        padding: 20px !important; /* Normal padding */
+        margin-top: 0 !important;  /* Purana negative margin delete */
+        order: 2; /* Forcefully photo ke niche dikhega */
+        background: #1e293b !important;
+        border-radius: 15px !important;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Brand Colors */
+.instagram {
+    background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+}
+
+.facebook {
+    background: #1877F2;
+}
+
+.telegram {
+    background: #0088cc;
+}
+
+.linkedin {
+    background: #0077b5;
+}
+
+.github {
+    background: #333;
+}
+
+/* Hover Effects */
+.social-icons-row a:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(59,130,246,0.4);
+    filter: brightness(1.2);
+}
+
+/* Mobile Responsive */
+@media (max-width:768px){
+
+.home-container{
+    flex-direction: column;
+    text-align: center;
+    padding-top: 50px;
+}
+
+.profile-card{
+    width:260px;
+    transform: translateX(0);
+    margin-top:50px;
+}
+
+.profile-img img{
+    width:190px;
+    height:190px;
+    margin-bottom:-85px;
+}
+
+}
+
+
+
+
+
+
+
+
+/* All Sections Spacing Fix */
+section{
+    padding:60px 8%;
+}
+
+/* Heading ke niche gap control */
+section h2{
+    margin-bottom:20px;
+}
+
+/* Paragraph gap */
+section p{
+    margin-bottom:12px;
+}
+
+/* Home section ka bottom gap kam */
+.home-container{
+    padding-bottom:30px;
+}
+
+/* About section ka top gap kam */
+#about{
+    margin-top:-10px;
+}
+
+/* Mobile Responsive */
+@media (max-width:768px){
+
+section{
+    padding:45px 6%;
+}
+
+.home-container{
+    padding-bottom:20px;
+}
+
+#about{
+    margin-top:0;
+}
+
+}
+
+/* Ultra Compact WhatsApp AI Assistant */
+
+.chat5-box{
+width:200px;      /* aur chota */
+height:300px;     /* height bhi kam */
+background:#0f0f0f;
+border-radius:16px;
+display:none;
+flex-direction:column;
+overflow:hidden;
+box-shadow:0 20px 50px rgba(0,0,0,0.6);
+margin-bottom:10px;
+animation:slideUp5 0.4s ease;
+}
+
+/* Header */
+.chat5-header{
+padding:7px 9px;
+font-size:13px;
+}
+
+/* Body */
+.chat5-body{
+padding:7px;
+gap:5px;
+font-size:12px;
+}
+
+/* Message bubble */
+.msg{
+padding:5px 8px;
+font-size:11px;
+}
+
+/* Footer */
+.chat5-footer{
+padding:5px;
+gap:4px;
+}
+
+/* Input */
+.chat5-footer input{
+padding:5px 6px;
+font-size:11px;
+}
+
+/* Send button */
+.chat5-footer button{
+padding:5px 6px;
+font-size:11px;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+.chat5-box{
+width:180px;
+height:280px;
+}
+
+}
+
+
+
+
+
+/* ===== HEADER FIX ===== */
+
+header{
+background:#0f172a;
+padding:6px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid rgba(255,255,255,0.08); /* thin border */
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+/* Logo */
+header h1{
+font-size:20px;
+font-weight:700;
+color:#38bdf8;
+margin:0;
+}
+
+/* Nav container */
+nav{
+display:flex;
+gap:18px;
+align-items:center;
+}
+
+/* Nav links */
+nav a{
+text-decoration:none;
+color:#5b697c;
+font-size:15px;
+font-weight:700;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ffffff;
+}
+
+/* ===== MOBILE FIX ===== */
+
+@media (max-width:768px){
+
+header{
+padding:6px 10px;
+}
+
+/* logo chota */
+header h1{
+font-size:17px;
+}
+
+/* nav same line me rahe */
+nav{
+gap:10px;
+}
+
+/* nav text thoda chota */
+nav a{
+font-size:13px;
+}
+
+}
+
+
+
+/* Body ka extra space remove */
+body{
+margin:0;
+padding:0;
+}
+
+/* Header aur upar */
+header{
+margin-top:0;
+padding:4px 5%;   /* padding thodi kam */
+}
+
+
+
+/* ===== Force White Navigation ===== */
+
+header nav a{
+color:#ffffff !important;   /* force white */
+font-weight:700;
+font-size:15px;
+text-decoration:none;
+}
+
+/* Hover par bhi white hi rahe */
+header nav a:hover{
+color:#ffffff !important;
+}
+
+/* Active link bhi white */
+header nav a:active{
+color:#ffffff !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Header */
+header{
+    background:#111827;
+    padding:20px 10%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 4px 20px rgba(0,0,0,0.4);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+header {
+    background: #111827;
+    padding: 20px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Yahan color badla gaya hai */
+header h1 {
+    color: #38bdf8!important; /* Gold/Yellow Color */
+    font-weight: 500;
+    margin: 0;
+    font-size: 24px;
+}
+
+/* Navigation Links */
+nav a {
+    text-decoration: none;
+    color: #e2e8f0;
+    margin-left: 25px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #3b82f6;
+}
+/* header h1{
+    color:#383938;
+    font-weight:600;
+}
+
+/* Navigation */
+nav a{
+    text-decoration:none;
+    color:#e2e8f0;
+    margin-left:25px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#3b82f6;
+}
+
+/* Sections */
+section{
+    padding:80px 10%;
+}
+
+section h2{
+    font-size:28px;
+    margin-bottom:25px;
+    color:#3b82f6;
+} */
+
+/* About */
+#about p{
+    max-width:750px;
+    color:#cbd5e1;
+}
+
+/* Skills */
+#skills ul{
+    list-style:none;
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+#skills li{
+    background:#1e293b;
+    padding:12px 20px;
+    border-radius:8px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.4);
+    transition:0.3s;
+}
+
+#skills li:hover{
+    transform:translateY(-5px);
+    box-shadow:0 8px 20px rgba(59,130,246,0.4);
+    background:#3b82f6;
+    color:#fff;
+}
+
+/* Projects */
+article{
+    background:#1e293b;
+    padding:25px;
+    border-radius:12px;
+    margin-bottom:25px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.4);
+    transition:0.3s;
+}
+
+article:hover{
+    transform:translateY(-6px);
+    box-shadow:0 10px 30px rgba(59,130,246,0.3);
+}
+
+article h3{
+    margin-bottom:10px;
+    color:#3b82f6;
+}
+
+/* CONTACT SECTION */
+
+#contact{
+    padding:80px 20px;
+    text-align:center;
+}
+
+/* TITLE */
+
+#contact h2{
+    font-size:34px;
+    margin-bottom:30px;
+    color:#3b82f6;
+    letter-spacing:1px;
+}
+
+/* FORM BOX */
+
+#contact form{
+    background:#1e293b;
+    padding:40px;
+    width:90%;
+    max-width:500px;
+    margin:auto;
+    border-radius:15px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.6);
+
+    animation:contactFade 1s ease;
+}
+
+/* INPUT FIELDS */
+
+#contact input,
+#contact textarea{
+    width:90%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#0f172a;
+    color:#fff;
+    font-size:14px;
+    outline:none;
+    transition:0.3s;
+}
+
+/* INPUT HOVER EFFECT */
+
+#contact input:hover,
+#contact textarea:hover{
+    transform:scale(1.02);
+}
+
+/* INPUT FOCUS EFFECT */
+
+#contact input:focus,
+#contact textarea:focus{
+    box-shadow:0 0 10px #3b82f6;
+}
+
+/* BUTTON */
+
+#contact button{
+    padding:12px 30px;
+    border:none;
+    border-radius:8px;
+    background:#3b82f6;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+/* BUTTON HOVER */
+
+#contact button:hover{
+    background:#2563eb;
+    transform:translateY(-3px);
+    box-shadow:0 5px 15px rgba(59,130,246,0.6);
+}
+
+/* ANIMATION */
+
+@keyframes contactFade{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:25px;
+    background:#111827;
+    margin-top:40px;
+    box-shadow:0 -4px 20px rgba(0,0,0,0.4);
+    color:#94a3b8;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    header{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    nav{
+        margin-top:10px;
+    }
+
+    nav a{
+        margin:10px;
+        display:inline-block;
+    }
+
+    #skills ul{
+        flex-direction:column;
+    }
+
+    section{
+        padding:60px 7%;
+    }
+}
+
+
+
+section{
+    opacity:0;
+    transform:translateY(50px);
+    transition:all 0.8s ease;
+}
+
+section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+.skill{
+    margin-bottom:20px;
+}
+
+.progress{
+    background:#334155;
+    height:8px;
+    border-radius:5px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:8px;
+    width:0;
+    background:#3b82f6;
+    transition:width 1.5s ease;
+}
+
+.progress-bar.html{ width:95%; }
+.progress-bar.css{ width:90%; }
+.progress-bar.js{ width:80%; }
+.progress-bar.js{ width:80%; }
+
+
+
+
+.project-card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:12px;
+    transition:all 0.4s ease;
+}
+
+.project-card:hover{
+    transform:translateY(-10px) scale(1.02);
+    box-shadow:0 15px 35px rgba(59,130,246,0.4);
+}
+
+.scroll-progress{
+    position:fixed;
+    top:0;
+    left:0;
+    height:4px;
+    width:0%;
+    background:#3b82f6;
+    z-index:9999;
+}
+#modeToggle{
+    background:#3b82f6;
+    border:none;
+    padding:6px 10px;
+    border-radius:6px;
+    cursor:pointer;
+    color:white;
+}
+
+.light-mode{
+    background:white;
+    color:rgb(255, 255, 255);
+}
+
+.light-mode header{
+    background:#f1f5f9;
+}
+
+.light-mode .project-card{
+    background:#e2e8f0;
+}
+
+
+
+#topBtn{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    background:#3b82f6;
+    color:white;
+    border:none;
+    padding:10px 14px;
+    border-radius:50%;
+    cursor:pointer;
+    display:none;
+}
+
+.home-image img{
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{ transform:translateY(0); }
+    50%{ transform:translateY(-15px); }
+    100%{ transform:translateY(0); }
+}
+
+
+/* ===============================
+   ULTIMATE BLACK BACKGROUND 2.0
+=============================== */
+
+body{
+    background:#000;
+    overflow-x:hidden;
+    color:white;
+    cursor:none;
+}
+
+/* Background Glow Layer */
+.bg-ultimate{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-2;
+    background:
+        radial-gradient(circle at 30% 20%, rgba(59,130,246,0.35), transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(168,85,247,0.30), transparent 50%);
+    animation: glowMove 15s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove{
+    0%{ transform:translate(0,0); }
+    100%{ transform:translate(100px,70px); }
+}
+
+/* Canvas Layer */
+#particleCanvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+/* ===============================
+   APPLE SMOOTH SCROLL WRAPPER
+=============================== */
+
+html, body {
+    height:100%;
+}
+
+.smooth-wrapper{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.smooth-content{
+    position:absolute;
+    width:100%;
+    will-change:transform;
+}
+
+/* ===============================
+   GLASSMORPHISM CARD
+=============================== */
+
+.glass-card{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:20px;
+    padding:25px;
+    transition:0.4s ease;
+}
+
+.glass-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* ===============================
+   3D TILT EFFECT
+=============================== */
+
+.tilt{
+    transition: transform 0.2s ease;
+    transform-style: preserve-3d;
+}
+
+/* ===============================
+   NEON BUTTON
+=============================== */
+
+.neon-btn{
+    padding:12px 28px;
+    border-radius:30px;
+    border:2px solid #4d7dd7;
+    background:transparent;
+    color:#4d7dd7;
+    font-weight:600;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.neon-btn:hover{
+    background:#3b82f6;
+    color:white;
+    box-shadow:0 0 20px #3b82f6, 0 0 40px #3b82f6;
+}
+
+/* ===============================
+   GRADIENT BORDER ANIMATION
+=============================== */
+
+.gradient-border{
+    position:relative;
+    border-radius:20px;
+    padding:2px;
+    background:linear-gradient(45deg,#3b82f6,#a855f7,#3b82f6);
+    background-size:300% 300%;
+    animation:borderMove 6s linear infinite;
+}
+
+@keyframes borderMove{
+    0%{ background-position:0% 50%; }
+    50%{ background-position:100% 50%; }
+    100%{ background-position:0% 50%; }
+}
+
+/* ===============================
+   REVEAL ANIMATION
+=============================== */
+
+.reveal{
+    opacity:0;
+    transform:translateY(60px);
+    transition:1s ease;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ===============================
+   TIMELINE
+=============================== */
+
+.timeline{
+    position:relative;
+    margin-top:40px;
+    border-left:3px solid #3b82f6;
+    padding-left:30px;
+}
+
+.timeline-item{
+    margin-bottom:40px;
+    position:relative;
+}
+
+.timeline-item::before{
+    content:"";
+    position:absolute;
+    left:-41px;
+    top:10px;
+    width:15px;
+    height:15px;
+    background:#3b82f6;
+    border-radius:50%;
+    box-shadow:0 0 15px #3b82f6;
+}
+
+/* ===============================
+   CERTIFICATIONS
+=============================== */
+
+.cert-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    margin-top:40px;
+}
+
+.cert-card{
+    text-align:center;
+    padding:30px;
+    transition:0.4s;
+}
+
+.cert-card i{
+    font-size:45px;
+    margin-bottom:15px;
+    color:#3b82f6;
+}
+
+.cert-card:hover{
+    transform:translateY(-10px) scale(1.05);
+    box-shadow:0 0 30px rgba(59,130,246,0.6);
+}   
+
+.resume-buttons{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+    margin-bottom:50px;
+}
+
+/* View Button */
+.view-btn{
+    border-color:#3b82f6;
+    color:#3b82f6;
+}
+
+.view-btn:hover{
+    background:#3b82f6;
+    color:white;
+    box-shadow:0 0 20px #3b82f6, 0 0 40px #3b82f6;
+}
+
+/* Download Button */
+.download-btn{
+    border-color:#10b981;
+    color:#10b981;
+}
+
+.download-btn:hover{
+    background:#10b981;
+    color:white;
+    box-shadow:0 0 20px #10b981, 0 0 40px #10b981;
+}
+
+
+.stats-section {
+  padding: 80px 20px;
+  color: #fff;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 36px;
+  margin-bottom: 50px;
+}
+
+.stats-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.stat-box {
+  padding: 40px;
+  border-radius: 15px;
+  width: 220px;
+  transition: 0.3s ease;
+}
+
+.stat-box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0,255,255,0.3);
+}
+
+.stat-box h3 {
+  font-size: 40px;
+  color: #00ffff;
+}
+
+.stat-box p {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #ccc;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Toggle Button */
+#chat-toggle {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    background: #4A00E0;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 80%;
+    cursor: pointer;
+    font-size: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Chat Container */
+.chat-container {
+    position: fixed;
+    left: -350px;
+    bottom: 80px;
+    width: 200px;
+    height: px;
+    background: #1e1e2f;
+    color: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    transition: 0.4s;
+}
+
+.chat-container.active {
+    left: 20px;
+}
+
+/* Header */
+.chat-header {
+    background: linear-gradient(45deg, #4A00E0, #8E2DE2);
+    padding: 15px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header span {
+    cursor: pointer;
+}
+
+/* Body */
+.chat-body {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    font-size: 14px;
+}
+
+.bot-message {
+    background: #333;
+    padding: 8px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.user-message {
+    background: #4A00E0;
+    padding: 8px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    text-align: right;
+}
+
+/* Footer */
+.chat-footer {
+    display: flex;
+    padding: 6px 8px !important; /* Padding kam ki gayi */
+    background: #161d25; /* WhatsApp dark theme jaisa color */
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    align-items: center;
+    gap: 5px;
+}
+.chat-footer input {
+    flex: 1;
+    padding: 6px 10px !important;
+    background: #2a2a3d;
+    border: none;
+    border-radius: 20px !important; /* Rounded corners like WhatsApp */
+    outline: none;
+    color: white;
+    font-size: 12px !important; /* Font size chota kiya */
+}
+
+/* Send button ko icon jaisa banaya */
+.chat-footer button {
+    background: #00a884 !important; /* WhatsApp Green */
+    border: none;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50% !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 !important;
+}
+
+
+/* Footer ki height kam ki */
+.chat-footer {
+    display: flex;
+    padding: 4px 8px !important; /* Ekdum minimal padding */
+    background: #1e1e2f; 
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Input box ko aur patla (thin) kiya */
+.chat-footer input {
+    flex: 1;
+    height: 28px !important; /* Height fix kar di taaki patla dikhe */
+    padding: 0 12px !important; 
+    background: #2a2a3d;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px !important; 
+    outline: none;
+    color: white;
+    font-size: 11px !important; /* Font aur chota kiya */
+}
+
+/* Send button ko input ke hisaab se chota kiya */
+.chat-footer button {
+    background: #4A00E0 !important; 
+    width: 26px !important;
+    height: 26px !important;
+    border-radius: 50% !important;
+    font-size: 12px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+:root {
+  --chat-bg: rgba(255, 255, 255, 0.08);
+  --chat-color: #fff;
+  --chat-header-bg: rgba(0,255,255,0.2);
+}
+
+body.light {
+  --chat-bg: rgba(0,0,0,0.05);
+  --chat-color: #111;
+  --chat-header-bg: rgba(0,150,255,0.2);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== Ultra Magnetic Button ===== */
+
+.pro-magbtn{
+  padding:16px 38px;
+  border:none;
+  border-radius:60px;
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  position:relative;
+  transition: 
+    transform 0.15s ease-out,
+    box-shadow 0.3s ease,
+    filter 0.3s ease;
+  will-change: transform;
+}
+
+.pro-magbtn:hover{
+  box-shadow:0 20px 40px rgba(99,102,241,0.5);
+  filter:brightness(1.1);
+}
+
+.pro-success-message{
+  display:none;
+  margin-top:20px;
+  padding:15px 20px;
+  background:#16a34a;
+  color:#fff;
+  border-radius:10px;
+  animation: fadeUp 0.5s ease forwards;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(15px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== ULTRA CINEMATIC BUTTON ===== */
+
+.ultra-btn{
+  padding:15px 20px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);
+  color:#fff;
+  cursor:pointer;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.ultra-btn:hover{
+  box-shadow:0 30px 60px rgba(99,102,241,0.6);
+}
+
+.cursor-glow{
+  position:fixed;
+  width: 50px;
+  height:50px;
+  border-radius:30%;
+  background:radial-gradient(circle, rgba(99,102,241,0.35), transparent 70%);
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  z-index:9999;
+}
+
+
+
+.challenge-section{
+  padding:80px 20px;
+  background:#0f172a;
+  color:#fff;
+  text-align:center;
+}
+
+.challenge-box{
+  max-width:500px;
+  margin:30px auto;
+}
+
+.challenge-input{
+  width:100%;
+  padding:14px;
+  border-radius:8px;
+  border:1px solid #334155;
+  background:#1e293b;
+  color:#fff;
+  margin-bottom:15px;
+  outline:none;
+}
+
+.challenge-btn{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);
+  color:#fff;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.challenge-btn:hover{
+  transform:translateY(-2px);
+}
+
+.challenge-result{
+  margin-top:20px;
+  font-weight:600;
+}
+
+.challenge-score-wrapper{
+  margin-top:15px;
+  width:100%;
+  height:10px;
+  background:#1e293b;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.challenge-score-bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#22c55e,#16a34a);
+  transition:width 0.6s ease;
+}
+
+.challenge-meta{
+  margin-top:10px;
+  font-size:14px;
+  opacity:0.8;
+}
+/* General Section Styling */
+.decision-engine {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 30px;
+  background: #191717;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+}
+
+.decision-engine h2 {
+  font-size: 26px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.decision-engine p {
+  font-size: 16px;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+/* Engine Box */
+.engine-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Textarea */
+.engine-input {
+  width: 100%;
+  max-width: 500px;
+  min-height: 80px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #000000;
+  resize: vertical;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.engine-input:focus {
+  border-color: #25D366;
+  box-shadow: 0 0 5px #25D366;
+}
+
+/* Button */
+.engine-btn {
+  background-color: #25D366;
+  color: #000000;
+  padding: 12px 24px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.engine-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Engine Result */
+.engine-result {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+/* Cards */
+.engine-card {
+  background: #f9f4f4;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  text-align: left;
+}
+
+.engine-card h4 {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: #000000;
+}
+
+.engine-card p {
+  font-size: 15px;
+  color: #000000;
+}
+
+/* Performance Bar */
+.engine-performance-bar {
+  width: 100%;
+  height: 12px;
+  background: #f0ecec;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+
+.engine-performance-fill {
+  height: 100%;
+  width: 0%;
+  background: #25D366;
+  border-radius: 6px;
+  transition: width 0.6s ease;
+}
+
+.engine-performance-text {
+  font-size: 14px;
+  color: #555;
+}
+
+
+
+/* ===== Live Performance Indicator ===== */
+/* Floating Right Sidebar */
+.perf-indicator {
+  position: fixed;
+  top: 0%; /* slightly below top */
+  right: 05px;
+  width: 180px;
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+  padding: 10px;
+  font-family: Arial, sans-serif;
+  z-index: 9999;
+  cursor: pointer;
+  transition: width 0.3s ease;
+  overflow: hidden;
+}
+
+/* Header */
+.perf-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* Title has no background */
+.perf-title {
+  background: none;
+}
+
+/* Status dot */
+.perf-dot {
+  width: 12px;
+  height: 12px;
+  background: #25D366;
+  border-radius: 50%;
+  display: inline-block;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0%,50%,100% { opacity: 1; }
+  25%,75% { opacity: 0.3; }
+}
+
+/* Body Items (hidden initially) */
+.perf-body {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Items */
+.perf-item {
+  padding: 8px 10px;
+  background: #2c2c2c;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #fff;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.perf-item:hover {
+  background: #25D366;
+  color: #000;
+  transform: scale(1.03);
+}
+
+/* Expanded Panel */
+.perf-indicator.expanded {
+  width: 200px;
+}
+
+.perf-indicator.expanded .perf-body {
+  display: flex;
+}
+
+.wa4-wrapper {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 9999;
+}
+
+/* Floating Button */
+.wa4-button {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  border: none;
+  background: #25D366;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  transition: 0.3s;
+}
+
+.wa4-button:hover {
+  transform: scale(1.1);
+}
+
+/* Chat Window */
+.wa4-chat {
+  width: 300px;
+  height: 420px;
+  background: #0f0f0f;
+  border-radius: 18px;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+  animation: slideUp4 0.4s ease;
+  margin-bottom: 15px;
+}
+
+/* Header */
+.wa4-header {
+  background: #075E54;
+  color: white;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wa4-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wa4-profile img {
+  width: 35px;
+}
+
+.online-status {
+  color: #00ff88;
+  font-size: 12px;
+}
+
+/* Body */
+.wa4-body {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #111;
+}
+
+.wa4-msg {
+  max-width: 75%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.bot {
+  background: #262d31;
+  color: white;
+  align-self: flex-start;
+}
+
+.typing {
+  font-style: italic;
+  opacity: 0.6;
+}
+
+/* Footer */
+.wa4-footer {
+  padding: 12px;
+  background: #202c33;
+  text-align: center;
+}
+
+.wa4-footer a {
+  background: #25D366;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+}
+
+@keyframes slideUp4 {
+  from { opacity:0; transform: translateY(20px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+
+
+
+
+
+
+.card {
+  background: #1c2b36;
+  margin: 30px auto;
+  padding: 30px;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 800px;
+}
+
+/* Circular Progress */
+
+.circles {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.circle {
+  position: relative;
+  width: 120px;
+  height: 140px;
+}
+
+svg {
+  width: 120px;
+  height: 120px;
+  transform: rotate(-90deg);
+}
+
+circle {
+  fill: none;
+  stroke-width: 10;
+  stroke: #2c5364;
+}
+
+.progress {
+  stroke: #00ffcc;
+  stroke-dasharray: 314;
+  stroke-dashoffset: 314;
+  transition: stroke-dashoffset 2s ease;
+}
+
+.number {
+  position: absolute;
+  top: 35px;
+  left: 0;
+  right: 0;
+  font-size: 20px;
+}
+
+.circle p {
+  margin-top: 10px;
+}
+
+/* Skill Tree */
+
+.skill-tree {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.node {
+  padding: 10px 20px;
+  background: #00ffcc;
+  color: black;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.node:hover {
+  transform: scale(1.1);
+}
+
+.line {
+  width: 40px;
+  height: 4px;
+  background: #00ffcc;
+}
+
+
+
+
+:root {
+  --bg-color: #000000;
+  --text-color: #ffffff;
+  --card-bg: #010000;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: all 0.4s ease;
+}
+
+.container {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.buttons button {
+  margin: 10px;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+/* DARK THEME */
+body.dark {
+  --bg-color: #121212;
+  --text-color: #ffffff;
+  --card-bg: #1e1e1e;
+}
+
+/* NEON HACKER THEME */
+body.neon {
+  --bg-color: #000000;
+  --text-color: #00ff88;
+  --card-bg: #001a11;
+}
+
+body.neon h1 {
+  text-shadow: 0 0 10px #00ff88;
+}
+
+body.neon button {
+  background: #00ff88;
+  color: black;
+  box-shadow: 0 0 10px #00ff88;
+}
+
+button {
+  background: var(--text-color);
+  color: var(--bg-color);
+}
+
+
+
+.container {
+  padding: 120px 20px;
+}
+
+button {
+  margin: 10px;
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #00ffcc;
+  color: black;
+  font-weight: bold;
+  transition: 0.3s;
+}
+  
+button:hover {
+  transform: scale(1.05);
+}
+
+.wa4-header-text {
+    flex: 1;
+    margin-left: 10px;
+}
+
+/* Forceful override */
+.wa4-header-text * {
+    font-size: 18px !important; 
+}
+.chat5-footer, .wa4-footer {
+    display: flex !important;
+    align-items: center !important;
+    padding: 5px 8px !important;
+    gap: 5px !important;
+    overflow: hidden !important; /* Button ko bahar jane se rokne ke liye */
+}
+
+.chat5-footer input, .wa4-footer input {
+    flex: 1 !important; /* Ye zaroori hai taaki input bachi hui jagah le le */
+    min-width: 0 !important; /* Mobile par width ko forcefully shrink karne ke liye */
+    height: 32px !important;
+    font-size: 13px !important;
+}
+
+.chat5-footer button, .wa4-footer button {
+    flex-shrink: 0 !important; /* Isse button kabhi hide ya chota nahi hoga */
+    width: auto !important; /* Padding ke hisaab se size lega */
+    min-width: 45px !important; /* Mobile par button ka size fix rakhega */
+    height: 32px !important;
+}
+.chat5-wrapper {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 9999;
+}
+
+.chat5-btn {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg,#25D366,#128C7E);
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.chat5-box {
+  width: 253px;
+  height: px;
+  background: #0f0f0f;
+  border-radius: 20px;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+  margin-bottom: 15px;
+  animation: slideUp5 0.4s ease;
+}
+
+/* Header */
+.chat5-header {
+  background: #075E54;
+  color: white;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.online-dot {
+  color: #00ff88;
+  font-size: 12px;
+}
+
+/* Body */
+.chat5-body {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #111;
+}
+
+.msg {
+  max-width: 75%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.bot {
+  background: #262d31;
+  color: white;
+  align-self: flex-start;
+}
+
+.user {
+  background: #25D366;
+  color: white;
+  align-self: flex-end;
+}
+
+/* Footer */
+.chat5-footer {
+    display: flex !important;
+    padding: 6px 10px !important; /* Padding kam ki gayi */
+    background: #202c33 !important; 
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+.chat5-footer input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+.chat5-footer button {
+  margin-left: 6px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #25D366;
+  color: white;
+  cursor: pointer;
+}
+
+.chat5-wa {
+  text-align: center;
+  padding: 10px;
+  background: #1c1c1c;
+}
+
+.chat5-wa a {
+  background: #25D366;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+@keyframes slideUp5 {
+  from { opacity:0; transform: translateY(20px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+/* Footer Container */
+.chat5-footer {
+    display: flex !important;
+    padding: 6px 10px !important; 
+    background: #202c33 !important; 
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+/* Patla Input Box (Waisa hi rahega) */
+.chat5-footer input {
+    flex: 1 !important;
+    height: 32px !important; 
+    padding: 0 12px !important;
+    background: #2a3942 !important;
+    border: none !important;
+    border-radius: 10px !important; /* Input ko bhi halka round kiya */
+    color: white !important;
+    font-size: 13px !important;
+    outline: none !important;
+}
+
+/* Send Button (Pehle jaisa style, bas halka sa round) */
+.chat5-footer button {
+    margin-left: 4px !important;
+    height: 32px !important; /* Input ki height ke barabar */
+    padding: 0 15px !important; /* Thoda wide rakha hai pehle ki tarah */
+    border: none !important;
+    border-radius: 10px !important; /* Sirf halka sa round kiya, circle nahi */
+    background: #25D366 !important;
+    color: white !important;
+    cursor: pointer !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+
+/* Footer ko box ke andar hi lock karne ke liye */
+.chat-footer {
+    display: flex !important;
+    padding: 6px !important;
+    gap: 4px !important;
+    width: 100% !important;
+    box-sizing: border-box !important; /* Padding ko width ke andar rakhega */
+}
+
+/* Input ko flexible banayein taaki button ki jagah bane */
+.chat-footer input {
+    flex: 1 !important;
+    min-width: 0 !important; /* Mobile par width ko shrink hone dega */
+    height: 30px !important;
+    font-size: 12px !important;
+}
+
+/* Button ko box se bahar jane se rokne ke liye */
+.chat-footer button {
+    flex-shrink: 0 !important; /* Isse button chota ya hide nahi hoga */
+    margin: 0 !important; /* Extra space khatam */
+    width: auto !important;
+    padding: 0 12px !important;
+    height: 30px !important;
+    border-radius: 8px !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* Reset & Base */
+* { box-sizing: border-box; margin:0; padding:0; font-family:'Poppins', sans-serif; }
+body { background:#121212; color:#eee; padding:20px; }
+header { text-align:center; margin-bottom:40px; }
+header h1 { font-size:2rem; color:#00ffff; text-shadow:0 0 10px #00ffff; }
+
+/* Dashboard */
+.dashboard { display:flex; justify-content:center; gap:30px; }
+
+/* Card */
+.card {
+  background: rgba(30,30,40,0.7);
+  border-radius:15px;
+  padding:30px;
+  box-shadow:0 10px 30px rgba(0,255,255,0.2);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(0,255,255,0.3);
+  transition:transform 0.3s, box-shadow 0.3s;
+  cursor:default;
+}.stat-card{
+  width: 600px;
+}
+
+.stat-card{
+  padding:10px;
+}
+.stat-number{
+font-size: 2rem !important;
+}
+.stat-card{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+.card:hover { transform:translateY(-10px); box-shadow:0 15px 40px rgba(0,255,255,0.4); }
+
+.card h3 { font-size:1.5rem; color:#00ffff; margin-bottom:20px; text-shadow:0 0 6px #00ffff; }
+.stat-number { font-size:3rem; font-weight:bold; color:#ffffff; text-shadow:0 0 8px #ffffff; }
+
+
+
+
+
+
+
+.skills{
+
+padding:80px 10%;
+text-align:center;
+
+}
+
+.skills h1{
+
+font-size:40px;
+margin-bottom:50px;
+
+}
+
+.skills-container{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+
+}
+
+.skill-card{
+
+    box-shadow:0 0 30px rgba(59,130,246,0.6);
+border-radius:15px;
+padding:25px;
+transition:0.4s;
+
+}
+
+.skill-card:hover{
+
+transform:translateY(-10px);
+background:#324156;
+
+}
+
+.skill-card i{
+
+font-size:35px;
+color:#1a8dd4f2;
+margin-bottom:10px;
+
+}
+
+.circle{
+
+width:110px;
+height:110px;
+border-radius:50%;
+margin:15px auto;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+background:conic-gradient(##111827 0deg,#0f172a 0deg);
+
+}
+
+.circle span{
+
+font-size:18px;
+
+}
+
+
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width:900px){
+
+header{
+flex-direction:column;
+text-align:center;
+}
+
+nav{
+margin-top:10px;
+}
+
+.home-container{
+flex-direction:column;
+text-align:center;
+}
+
+.home-image{
+margin-top:40px;
+}
+
+.social-icons{
+justify-content:center;
+}
+
+#skills ul{
+flex-direction:column;
+}
+
+section{
+padding:60px 7%;
+}
+
+.education{
+margin:20px auto;
+}
+
+}
+
+
+/* Is class ko apni CSS/Style mein dhoondhein */
+.lang-switcher-wrapper { 
+    position: fixed; 
+    /* Agar ye 150px hai, to isse badha kar 250px ya 300px kar dein */
+    top: -0px; 
+    left: 05px; 
+    z-index: 100000; 
+.lang-main-btn { 
+    /* Size chota karne ke liye in dono values ko kam karein */
+    width: 32px;        /* Pehle 45px ya 38px tha */
+    height: 38px;       /* Pehle 45px ya 38px tha */
+    
+    background: #3b82f6; 
+    color: white; 
+    border: none; 
+    border-radius: 50%; /* Isse circle bana rehta hai */
+    cursor: pointer; 
+    
+    /* Icon ka size chota karne ke liye */
+    font-size: 14px;    /* Pehle 18px-20px tha */
+    
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease;
+}
+
+/* Hover effect ko bhi thoda subtle rakhein */
+.lang-main-btn:hover { 
+    transform: scale(1.05); 
+    background: #2563eb; 
+}
+.lang-menu { 
+    position: absolute; top: 55px; left: 0; background: #111; border: 1px solid #333; 
+    padding: 15px; border-radius: 12px; width: 180px; display: flex; flex-direction: column; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+}
+
+/* Google Dropdown Styling (Important) */
+#google_translate_element select {
+    width: 100% !important;
+    background: #222 !important;
+    color: white !important;
+    border: 1px solid #444 !important;
+    border-radius: 5px !important;
+    padding: 5px !important;
+}
+
+.lang-menu button { 
+    background: transparent; color: white; border: 1px solid #333; text-align: left; 
+    padding: 10px; border-radius: 8px; cursor: pointer; margin-top: 5px; display: flex; 
+    align-items: center; gap: 10px; 
+}
+.lang-menu button:hover { background: #3b82f6; border-color: #3b82f6; }
+
+/* Hide Google's Top Bar */
+.goog-te-banner-frame { display: none !important; }
+.goog-te-gadget span, .goog-te-gadget a { display: none !important; }
+.goog-te-gadget { color: transparent !important; font-size: 0 !important; }
+body { top: 0px !important; }
+
+
+
+
+
+
+
+/* Sabse powerful rule pointer wapas laane ke liye */
+html, body, * {
+    cursor: auto !important;
+}
+
+a, button, input, textarea, .wa4-button, .chat5-btn, #modeToggle, .ultra-btn {
+    cursor: pointer !important;
+}
+
+/* Agar koi 'glow' div mouse ke upar aa raha hai toh usse pointer block karne se rokein */
+.cursor-glow, .cursor, #particleCanvas {
+    pointer-events: none !important;
+    display: none !important; /* Temporarily isse hide kar rahe hain check karne ke liye */
+}
+
+
+
+/* Feedback Form Styling */
+.feedback-container {
+    max-width: 650px;
+    margin: 50px auto;
+    text-align: center;
+    padding: 40px;
+}
+
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.feedback-form .input-group input,
+.feedback-form .input-group textarea {
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(15, 23, 42, 0.7);
+    color: white;
+    outline: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+.location-section {
+    padding: 60px 20px;
+    background: #0f172a;
+}
+
+.location-container {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.map-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Floating Label Logic */
+.map-pin-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -105%); /* Pin ke just upar */
+    z-index: 10;
+    pointer-events: none; /* Map scroll block na ho */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: bouncePin 2s infinite ease-in-out;
+}
+
+.pin-bubble {
+    background: #3b82f6;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.pin-bubble small { display: block; font-size: 9px; opacity: 0.9; text-transform: uppercase; }
+.pin-bubble strong { display: block; font-size: 12px; margin-top: 2px; }
+
+.pin-arrow {
+    width: 0; height: 0; 
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 10px solid #3b82f6;
+}
+
+@keyframes bouncePin {
+    0%, 100% { transform: translate(-50%, -105%); }
+    50% { transform: translate(-50%, -115%); }
+}
+
+/* Map Dark Effect */
+.map-wrapper iframe {
+    filter: grayscale(1) invert(0.9) contrast(0.9);
+}
+
+/* Speciality Card Overlay */
+.speciality-card {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 15px;
+    z-index: 11;
+    width: 240px;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: white;
+}
+
+.spec-list { list-style: none; padding: 0; margin-top: 15px; }
+.spec-list li { font-size: 13px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.spec-list i { color: #4ade80; }
+
+@media (max-width: 768px) {
+    .speciality-card { display: none; } /* Mobile par map clear dikhega */
+}
+
+
+
+
+/* Lucknow Widget Container */
+.lucknow-widget {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1); /* Glass effect */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 8px 15px;
+    border-radius: 50px; /* Capsule shape */
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.lucknow-widget:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 6px 20px rgba(0, 255, 204, 0.2);
+}
+
+.lw-content {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.lw-icon {
+    font-size: 16px;
+    animation: bounce 2s infinite;
+}
+
+/* Weather Text Color */
+#lw-text {
+    color: #00ffcc; /* Cyan color for highlights */
+}
+
+/* Time Text Color */
+#lw-time {
+    color: #ffffff;
+    font-variant-numeric: tabular-nums; /* Numbers jump nahi karenge */
+}
+
+/* Animation for location icon */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+
+/* =============================================
+   FIXED RESPONSIVE CODE (FOR ALL DEVICES)
+   ============================================= */
+
+/* 1. Global fix for Horizontal Scroll */
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    cursor: auto !important; /* Cursor wapas lane ke liye */
+}
+
+/* 2. Desktop/Laptop default adjustments */
+.home-container {
+    display: flex;
+    flex-wrap: wrap; /* Takki jarurat padne par niche shift ho */
+    gap: 20px;
+}
+
+/* 3. MOBILE & TABLET RESPONSIVE (Main Fix) */
+@media (max-width: 768px) {
+    
+    /* Container ko column mein kar diya */
+    .home-container {
+        flex-direction: column;
+        padding: 60px 5%;
+        text-align: center;
+        min-height: auto;
+    }
+
+    /* Text size chota kiya */
+    .home-text h2 {
+        font-size: 28px;
+    }
+
+    /* Social Icons ka position fix kiya (Jo screen se bahar ja raha tha) */
+    .social-icons {
+        position: static !important; /* Right: 120px ko khatam karne ke liye */
+        margin: 20px 0 !important;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .social-icons a {
+        margin: 0;
+    }
+
+    /* Image size mobile ke hisaab se */
+    .home-image img {
+        width: 200px;
+        height: 200px;
+    }
+
+    /* Education box jo -195px upar tha, usse sahi jagah laya */
+    .education {
+        margin: 20px auto !important;
+        position: static !important;
+        width: 90%;
+        max-width: none;
+    }
+
+    /* Header/Nav adjustment */
+    header {
+        padding: 15px 5%;
+        flex-direction: column;
+    }
+
+    nav {
+        margin-top: 15px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        margin: 5px 10px;
+        font-size: 14px;
+    }
+
+    /* Form and Cards fix */
+    #contact form {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .stats-container, .cert-grid, .circles {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    /* Skills list fix */
+    #skills ul {
+        justify-content: center;
+    }
+}
+
+/* 4. Mouse Pointer Fix (Specific) */
+.cursor-glow, #particleCanvas {
+    pointer-events: none !important;
+}
+/* Mobile Optimization for Hosting */
+@media screen and (max-width: 768px) {
+    
+    /* 1. Body se horizontal scrolling hatayein */
+    html, body {
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    /* 2. Container ko center karein */
+    .home-container {
+        flex-direction: column !important; /* Image aur Text upar-niche */
+        padding: 40px 20px !important;
+        text-align: center;
+        display: flex;
+    }
+
+    /* 3. Social Icons fix (Jo right: 120px se bahar ja rahe the) */
+    .social-icons {
+        position: static !important; /* Fixed position hatayein */
+        margin: 20px auto !important;
+        display: flex;
+        justify-content: center;
+        right: 0 !important; /* Resetting your 120px */
+    }
+
+    /* 4. Education Box fix (Jo -195px margin ki wajah se image ke upar chadh raha tha) */
+    .education {
+        margin-top: 20px !important; /* Negative margin hatayein */
+        margin-left: auto;
+        margin-right: auto;
+        width: 100%;
+        max-width: 280px;
+    }
+
+    /* 5. Image size chota karein phone ke liye */
+    .home-image img {
+        width: 180px !important;
+        height: 180px !important;
+    }
+
+    /* 6. Navigation Menu ko center karein */
+    header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+    }
+    
+    nav {
+        margin-left: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    nav a {
+        margin: 0 5px !important;
+        font-size: 14px;
+    }
+}
+
+
+
+/* ===============================
+   ULTIMATE MOBILE SAFE FIX
+   Paste at END of CSS
+=============================== */
+
+html,body{
+width:100%;
+overflow-x:hidden;
+}
+
+/* Main container fix */
+.home-container{
+max-width:1200px;
+margin:auto;
+}
+
+/* Profile card mobile safe */
+@media(max-width:768px){
+
+.home-container{
+flex-direction:column;
+align-items:center;
+text-align:center;
+padding:60px 20px;
+}
+
+/* text section */
+.home-text{
+width:100%;
+max-width:500px;
+}
+
+/* profile card */
+.profile-card{
+width:100%;
+max-width:260px;
+transform:none;
+margin-top:40px;
+}
+
+/* profile image */
+.profile-img img{
+width:180px;
+height:180px;
+margin-bottom:-70px;
+}
+
+/* education box */
+.edu-details{
+max-width:260px;
+margin:auto;
+}
+
+/* social icons */
+.social-icons-row{
+justify-content:center;
+gap:12px;
+}
+
+/* header responsive */
+header{
+flex-direction:column;
+gap:10px;
+padding:15px;
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:10px;
+}
+
+nav a{
+margin:0;
+font-size:14px;
+}
+
+/* sections padding */
+section{
+padding:60px 20px;
+}
+
+/* stats container */
+.stats-container{
+flex-direction:column;
+align-items:center;
+}
+
+/* skill cards */
+.skills-container{
+grid-template-columns:1fr;
+}
+
+/* certification grid */
+.cert-grid{
+grid-template-columns:1fr;
+}
+
+/* project cards */
+.project-card{
+width:100%;
+}
+
+/* contact form */
+#contact form{
+width:100%;
+padding:25px;
+}
+
+/* chat widgets fix */
+.chat-container,
+.chat5-box,
+.wa4-chat{
+width:90%;
+max-width:300px;
+}
+
+/* floating buttons */
+#topBtn,
+#chat-toggle,
+.wa4-wrapper,
+.chat5-wrapper{
+right:15px;
+bottom:20px;
+}
+
+}
+
+/* extra small devices */
+@media(max-width:480px){
+
+.profile-img img{
+width:160px;
+height:160px;
+}
+
+.edu-details{
+padding:60px 15px 15px;
+}
+
+section h2{
+font-size:22px;
+}
+
+.skills h1{
+font-size:30px;
+}
+
+}
+
+/* ===== MOBILE RESPONSIVE FIX ===== */
+
+@media (max-width:768px){
+
+/* Header Fix */
+header{
+padding:10px 15px;
+}
+
+/* Logo Size */
+.logo{
+font-size:22px;
+}
+
+/* Navbar Links */
+nav a{
+font-size:14px;
+margin:0 8px;
+}
+
+/* Hero Section */
+.hero{
+flex-direction:column;
+text-align:center;
+padding-top:90px;
+}
+
+/* Text Section */
+.hero-text{
+width:100%;
+padding:0 15px;
+}
+
+/* Heading */
+.hero-text h1{
+font-size:32px;
+}
+
+/* Paragraph */
+.hero-text p{
+font-size:16px;
+}
+
+/* Profile Image */
+.hero-img{
+margin-top:30px;
+}
+
+.hero-img img{
+width:220px;
+height:220px;
+}
+
+/* Info Box */
+.info-box{
+width:90%;
+margin:20px auto;
+padding:20px;
+}
+
+/* Social Icons */
+.social-icons{
+justify-content:center;
+}
+
+}
+
+/* =========================
+FINAL MOBILE FIX
+=========================*/
+
+@media (max-width:768px){
+
+/* container */
+.home-container{
+flex-direction:column;
+align-items:center;
+text-align:center;
+padding:60px 20px;
+}
+
+/* text */
+.home-text{
+width:100%;
+}
+
+/* profile card */
+.profile-card{
+margin-top:40px;
+padding-top:20px;
+}
+.edu-details{
+padding:25px;
+margin-top:10px;
+}
+
+/* profile image FIX */
+.profile-img img{
+width:170px;
+height:170px;
+border-radius:50%;
+margin-bottom:20px;   /* negative हटाओ */
+}
+/* education box */
+.edu-details{
+max-width:260px;
+padding:70px 18px 20px;
+margin:auto;
+}
+
+/* header FIX */
+header{
+flex-direction:row;   /* column nahi hoga */
+justify-content:space-between;
+padding:10px 15px;
+}
+
+/* nav */
+nav{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
+nav a{
+font-size:13px;
+margin:0;
+}
+
+/* site status */
+.perf-indicator{
+top:10px;
+right:10px;
+width:150px;
+}
+
+/* language button */
+.lang-switcher-wrapper{
+top:120px;
+left:10px;
+}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
